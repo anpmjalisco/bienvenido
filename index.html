@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANPM Inicio</title>
+  <link rel="icon" href="Black.png" type="image/png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" />
+  <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css'>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="google-site-verification" content="NFq5baVwLakqmi8XCnXUj9b9ZPxjo-gibqmYqoCLf4E" />
+</head>
+
+<body>
+  <nav class="nav-center">
+    <div class="nav-header">
+      <img src="Logo-ANPM.svg" alt="logo" class="logo">
+      <button class="nav-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    <ul class="links">
+      <li>
+        <a href="index.html">Inicio</a>
+      </li>
+      <li>
+        <a href="congreso.html">Congreso</a>
+      </li>
+      <li>
+        <a href="olimpiada.html">XXVII ONMAPSyB</a>
+      </li>
+      <li>
+        <a href="padres.html">Padres</a>
+      </li>
+    </ul>
+    <!-- social media -->
+    <ul class="social-icons">
+      <li>
+        <a href="https://www.facebook.com/ONMAPSJalisco?mibextid=LQQJ4d" target="_blank">
+          <i class="fab fa-facebook"></i>
+        </a>
+      </li>
+  </nav>
+  </section>
+  <section>
+    <div class="logar zoom-in-out-box">
+      <img src="Black.png" width="150px" height="150px" />
+    </div>
+  </section>
+  <section>
+    <div id="intro-navidad">
+        <div class="intro-contenido">
+            <img src="copos.webp" alt="Feliz Navidad">
+            <p class="intro-texto">¡Feliz Navidad!</p>
+            <p class="intro-texto">ANPM Jalisco</p>
+        </div>
+    </div>
+
+    <canvas id="nieve-canvas"></canvas>
+
+    <style>
+        #intro-navidad {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            /* 🔴 Antes: background-color: rgba(0, 0, 0, 0.75); */
+            background-color: transparent; /* Sin fondo oscuro */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            opacity: 1;
+            transition: opacity 1s ease;
+        }
+
+        .intro-contenido {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            max-width: 90%;
+        }
+
+        #intro-navidad img {
+            max-width: 85%;
+            max-height: 80vh;
+            /* 🔴 Antes: border-radius: 15px; */
+            border-radius: 0; /* Sin esquinas redondeadas */
+            /* 🔴 Antes: box-shadow: 0 10px 30px rgba(0,0,0,0.5); */
+            box-shadow: none; /* Sin sombra tipo tarjeta */
+            animation: zoomIn 0.8s ease;
+        }
+
+        .intro-texto {
+            margin: 0;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: clamp(22px, 4vw, 42px);
+            font-weight: bold;
+            text-align: center;
+            /* La sombra del texto la dejé para que se lea bien sobre cualquier fondo */
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        #intro-navidad.oculto {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #nieve-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 99998;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(15px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const tiempoVisible = 6000;
+            const intro = document.getElementById("intro-navidad");
+
+            setTimeout(() => {
+                intro.classList.add("oculto");
+                setTimeout(() => intro.remove(), 1000);
+            }, tiempoVisible);
+
+            const canvas = document.getElementById("nieve-canvas");
+            const ctx = canvas.getContext("2d");
+
+            let width = (canvas.width = window.innerWidth);
+            let height = (canvas.height = window.innerHeight);
+
+            window.addEventListener("resize", () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const cantidadCopos = 80;
+            const copos = [];
+
+            for (let i = 0; i < cantidadCopos; i++) {
+                copos.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radio: Math.random() * 3.5 + 1.5,
+                    velocidadY: Math.random() * 1.5 + 0.5,
+                    velocidadX: Math.random() * 0.6 - 0.3,
+                    opacidad: Math.random() * 0.6 + 0.4
+                });
+            }
+
+            function dibujarNieve() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < copos.length; i++) {
+                    const c = copos[i];
+                    ctx.beginPath();
+                    ctx.arc(c.x, c.y, c.radio, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${c.opacidad})`;
+                    ctx.fill();
+
+                    c.y += c.velocidadY;
+                    c.x += c.velocidadX;
+
+                    if (c.y > height) {
+                        c.y = -5;
+                        c.x = Math.random() * width;
+                    }
+                    if (c.x > width) c.x = 0;
+                    if (c.x < 0) c.x = width;
+                }
+
+                requestAnimationFrame(dibujarNieve);
+            }
+
+            dibujarNieve();
+        });
+    </script>
+</section> 
+<section>
+    <div class="let">
+      <h1>ANPM</h1>
+      <p>¡Bienvenidos a nuestra página web!</p>
+      <p style="text-align: justify;">Nuestra misión es clara y apasionante: fomentar el amor por las matemáticas y
+        apoyar a los docentes y estudiantes en su viaje matemático.
+      </p>
+      <p style="text-align: justify;">Estamos dedicados a ayudar a los docentes a descubrir y adoptar metodologías
+        innovadoras que transformen la enseñanza de las matemáticas en algo emocionante y accesible para todos. Creemos
+        que con las herramientas adecuadas, cada aula puede convertirse en un lugar donde el aprendizaje matemático se
+        vuelva una experiencia estimulante y significativa.
+      </p>
+      <p style="text-align: justify;">En segundo lugar, nos enfocamos en las Olimpiadas de Matemáticas, organizando y
+        promoviendo competiciones que motivan a los alumnos de educación básica y bachillerato a explorar las maravillas
+        de las matemáticas.
+      </p>
+      <p style="text-align: justify;">Nuestro objetivo es despertar el interés y el entusiasmo en los jóvenes, mostrando
+        que las matemáticas no solo son fundamentales, sino también fascinantes.</p>
+      <p>¡Esperamos que te inspires, te conectes y te unas a nosotros en esta emocionante aventura matemática!</p>
+      <p style="padding-bottom: 50px;"><b>¡Bienvenido y feliz exploración!</b></p>
+      <ul class="wrapper">
+        <li class="icon facebook">
+          <a href="https://www.facebook.com/ONMAPSJalisco?mibextid=LQQJ4d" target="_blank" rel="noopener noreferrer">
+            <span class="tooltip">Facebook</span>
+            <span><i class="fab fa-facebook-f"></i></span>
+          </a>
+        </li>
+        <li class="icon instagram">
+          <a href="https://www.instagram.com/onmapsjal?igsi=MWc1dnFkazYwdngwMw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">
+            <span class="tooltip">Instagram</span>
+            <span><i class="fab fa-instagram"></i></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <br>
+    <br>
+  </section>
+  <footer class="footer">
+    <div class="footer-content">
+      <p><a href="mailto:anpmjal@gmail.com?Subject=Interesado%20en%20contactar" style="display: inline-block;">Contactar
+          por correo</a></p>
+      <p id="fecha-y-hora"></p>
+    </div>
+    <script>
+      function updateDateTime() {
+        const date = new Date();
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        const seconds = String(date.getSeconds()).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const year = date.getFullYear();
+        document.getElementById('fecha-y-hora').innerHTML = `Fecha: ${day}/${month}/${year} - Hora: ${hours}:${minutes}:${seconds}`;
+      }
+      setInterval(updateDateTime, 1000);
+      updateDateTime(); // Initial call to display immediately
+    </script>
+  </footer>
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const links = document.querySelector('.links');
+
+    navToggle.addEventListener('click', () => {
+      links.classList.toggle('show-links');
+    });
+  </script>
+</body>
+
+</html>
